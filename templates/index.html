@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Enrollment Lookup</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <h1>Student Portal</h1>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="#" onclick="alert('Dashboard coming soon')">Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="container">
+        <h1>Student Details Lookup</h1>
+        <div id="input-section">
+            <form id="enrollment-form">
+                <label for="enrollment">Enter Enrollment Number:</label>
+                <input type="text" id="enrollment" name="enrollment" required>
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+        <div id="error" style="display: none;"></div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

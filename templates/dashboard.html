@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <h1>Student Portal</h1>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="#" onclick="showTab('overview')">Overview</a></li>
+                <li><a href="#" onclick="showTab('profile')">Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="container">
+        <h1>Student Dashboard</h1>
+        {% if error %}
+        <div id="error">{{ error }}</div>
+        {% else %}
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="showTab('overview')">Overview</button>
+            <button class="tab-btn" onclick="showTab('profile')">Profile</button>
+        </div>
+        <div id="overview" class="profile-tab" style="display: block;">
+            <div id="student-info">
+                <div class="student-detail"><span class="detail-label">Enrollment Number:</span> <span class="detail-value">{{ student['Enroll.No..'] }}</span></div>
+                <div class="student-detail"><span class="detail-label">Name:</span> <span class="detail-value">{{ student.Name }}</span></div>
+                <div class="student-detail"><span class="detail-label">Semester:</span> <span class="detail-value">{{ student.Semester }}</span></div>
+                <div class="student-detail"><span class="detail-label">Course:</span> <span class="detail-value">{{ student.Course }}</span></div>
+                <div class="student-detail"><span class="detail-label">Email:</span> <span class="detail-value">{{ student.Email }}</span></div>
+                <div class="student-detail"><span class="detail-label">Fees Status:</span> <span class="detail-value">{{ student['Fees Status '] }}</span></div>
+                <div class="student-detail"><span class="detail-label">Grades:</span> <span class="detail-value">{{ student.Grades }}</span></div>
+            </div>
+        </div>
+        <div id="profile" class="profile-tab">
+            <div class="profile-card">
+                <div class="profile-avatar">
+                    <div class="avatar-circle">{{ student.Name[0] }}</div>
+                </div>
+                <h2>{{ student.Name }}</h2>
+                <p><strong>Enrollment:</strong> {{ student['Enroll.No..'] }}</p>
+                <p><strong>Course:</strong> {{ student.Course }}</p>
+                <p><strong>Semester:</strong> {{ student.Semester }}</p>
+                <p><strong>Email:</strong> <a href="mailto:{{ student.Email }}">{{ student.Email }}</a></p>
+                <p><strong>Fees Status:</strong> {{ student['Fees Status '] }}</p>
+                <p><strong>Grades:</strong> {{ student.Grades }}</p>
+            </div>
+        </div>
+        {% endif %}
+        <button id="back-btn" onclick="window.location.href='/'">Back to Search</button>
+    </div>
+    <script>
+        function showTab(tabName) {
+            const tabs = document.querySelectorAll('.profile-tab');
+            const buttons = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => tab.style.display = 'none');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabName).style.display = 'block';
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
